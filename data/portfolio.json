@@ -869,6 +869,12 @@
         "to": "#1c0d02",
         "glyph": "RE"
       },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/krishbansalofficial/real_estate_analyzer"
+        }
+      ],
       "episodeTitles": [
         "428K Listings",
         "Tuning the Trees",
