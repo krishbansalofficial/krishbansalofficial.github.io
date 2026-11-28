@@ -99,7 +99,10 @@ async function showPicker() {
 // ------------------------------------------------------------------ browse
 
 async function showBrowse(profileId) {
-  showScreen('browse');
+  // First paint: keep the screen hidden until it's rendered, so nothing jumps
+  // when the data lands (skeletons under an empty hero cost ~0.9 CLS).
+  const firstLoad = !state.page;
+  if (!firstLoad) showScreen('browse');
   resetSearch();
   window.scrollTo(0, 0);
   const rows = $('.rows');
@@ -115,6 +118,7 @@ async function showBrowse(profileId) {
     page = await api.browse(profileId);
   } catch (err) {
     if (err.status === 404) { location.hash = '#/'; return; }
+    showScreen('browse');
     rows.replaceChildren(h('p', { class: 'results__empty row__title' }, `Couldn’t load this profile: ${err.message}`));
     return;
   }
@@ -127,6 +131,7 @@ async function showBrowse(profileId) {
   renderRows(page);
   renderFooter(page.owner);
   renderContactLinks(page.owner);
+  showScreen('browse');
   observeSections();
   renderBecauseRow();
 }
