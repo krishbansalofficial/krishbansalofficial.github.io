@@ -242,11 +242,19 @@ function renderRow(row, anchor) {
 // The 20-second read: what it solves, the stack, real numbers, and only the
 // buttons that have somewhere real to go (the data file never holds a link
 // that doesn't exist, and private repos never get a Code button).
+// "Updated Nov 2026 · ★ 3", from the weekly GitHub sync. Zero stars are left out.
+function githubMeta({ updatedAt, stars }) {
+  const when = updatedAt && new Date(`${updatedAt}T00:00:00Z`)
+    .toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  return [when && `Updated ${when}`, stars > 0 && `★ ${stars}`].filter(Boolean).join(' · ');
+}
+
 function renderFeatured(row, anchor) {
   const tile = (item) => h('article', { class: 'feature', vars: artVars(item) },
     h('header', { class: 'feature__head' },
       h('h3', { class: 'feature__title' }, item.title),
-      item.private && h('span', { class: 'feature__private' }, 'Private · demo on request')),
+      item.private && h('span', { class: 'feature__private' }, 'Private · demo on request'),
+      item.github && h('span', { class: 'feature__updated' }, githubMeta(item.github))),
     h('p', { class: 'feature__problem' }, item.problem),
     item.contribution && h('p', { class: 'feature__contrib' }, h('b', {}, 'My part: '), item.contribution),
     h('ul', { class: 'feature__metrics' }, ...(item.metrics ?? []).map((m) => h('li', {}, m))),

@@ -706,7 +706,13 @@
           "label": "Demo",
           "url": "https://github.com/krishbansalofficial/fundforge/blob/main/docs/images/s2-two-partners.gif"
         }
-      ]
+      ],
+      "github": {
+        "description": "",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-11-23"
+      }
     },
     {
       "id": "querycraft",
@@ -750,7 +756,13 @@
           "label": "Code",
           "url": "https://github.com/krishbansalofficial/querycraft"
         }
-      ]
+      ],
+      "github": {
+        "description": "QLoRA fine tuning of Qwen2.5 Coder for BIRD text to SQL, scored by execution accuracy",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-11-24"
+      }
     },
     {
       "id": "keshav-platform",
@@ -842,7 +854,13 @@
           "label": "Code",
           "url": "https://github.com/krishbansalofficial/tollgate"
         }
-      ]
+      ],
+      "github": {
+        "description": "",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-11-28"
+      }
     },
     {
       "id": "change-assurance",
@@ -904,7 +922,13 @@
       "metrics": [
         "2,200+ tests",
         "16/16 threat-model findings reviewed"
-      ]
+      ],
+      "github": {
+        "description": "Give an AI agent real write access to your repository, and get back independently observed, tamper-evident, signed evidence of exactly what it did.",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-10-07"
+      }
     },
     {
       "id": "job-search",
