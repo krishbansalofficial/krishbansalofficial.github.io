@@ -3,7 +3,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { githubFacts } from '../scripts/sync-github.js';
+import { applyFacts, githubFacts } from '../scripts/sync-github.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../data/portfolio.json', import.meta.url), 'utf8'));
 const items = new Map(catalog.items.map((i) => [i.id, i]));
@@ -78,6 +78,12 @@ describe('githubFacts', () => {
   it('skips private and missing repos', () => {
     assert.equal(githubFacts(null), null);
     assert.equal(githubFacts({ private: true, description: 'secret' }), null);
+  });
+
+  it('removes stale facts when a repo goes private', () => {
+    const item = { github: { description: 'old', stars: 1, topics: [], updatedAt: '2026-01-01' } };
+    assert.equal(applyFacts(item, { private: true, description: 'secret' }), false);
+    assert.equal(item.github, undefined);
   });
 
   it('keeps only the public facts the site shows', () => {
