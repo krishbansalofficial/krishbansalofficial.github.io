@@ -30,6 +30,18 @@
       "hero": "about-krish",
       "rows": [
         {
+          "title": "Featured Projects",
+          "section": "projects",
+          "variant": "featured",
+          "items": [
+            "fundforge",
+            "querycraft",
+            "keshav-platform",
+            "change-assurance",
+            "tollgate"
+          ]
+        },
+        {
           "title": "Top 5 Highlights Today",
           "variant": "ranked",
           "items": [
@@ -71,11 +83,7 @@
           "title": "Projects",
           "section": "projects",
           "items": [
-            "fundforge",
-            "querycraft",
-            "keshav-platform",
             "change-assurance",
-            "tollgate",
             "job-search",
             "threadpool",
             "minibash",
