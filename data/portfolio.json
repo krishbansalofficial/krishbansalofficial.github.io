@@ -794,14 +794,7 @@
         "from": "#0f4c5c",
         "to": "#07161c",
         "glyph": "KE"
-      },
-      "links": [
-        {
-          "kind": "request",
-          "label": "Request a demo",
-          "url": "mailto:krishbansal45@vt.edu?subject=Keshav%20AI%20Platform%20demo"
-        }
-      ]
+      }
     },
     {
       "id": "tollgate",
