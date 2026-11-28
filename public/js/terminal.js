@@ -115,6 +115,11 @@ async function findItem(id) {
   return item;
 }
 
+// Featured tiles are the projects with a problem statement, in catalog order.
+async function featuredItems() {
+  return (await hooks.items()).filter((i) => i.problem);
+}
+
 function leaveAnd(action) {
   dialog.close();
   action();
@@ -124,14 +129,22 @@ const COMMANDS = {
   help() {
     print([
       'whoami              who is this guy',
+      'neofetch            the one-screen summary',
+      'featured            the five projects to look at first',
+      'metrics <id>        the measured numbers for a project',
+      'stack               languages and tools across featured projects',
       'ls [section]        list titles: projects, experience, education, skills',
       'cat <id>            print a title',
       'open <id>           open a title in the UI',
+      'code <id>           open the repo, live site, or demo (code|live|demo)',
+      'links               email, LinkedIn, GitHub',
       'search <terms>      full-text search',
       'backtest            launch Backtest Theater',
       'resume              download the resume',
       'contact             send Krish a message',
       'profile <name>      switch profile (recruiter, krish)',
+      'intro               replay the intro and profile picker',
+      'history             commands you ran',
       'clear               clear the screen (or Ctrl+L)',
       'exit                back to the site',
     ].join('\n'));
@@ -150,9 +163,15 @@ const COMMANDS = {
   },
   async cat([id]) {
     const item = await findItem(id);
-    const lines = [item.title.toUpperCase(), item.subtitle, item.period, '', item.summary];
+    const lines = [item.title.toUpperCase(), item.subtitle, item.period, ''];
+    if (item.problem) lines.push(`problem: ${item.problem}`);
+    if (item.contribution) lines.push(`my part: ${item.contribution}`);
+    lines.push(item.summary);
+    if (item.metrics?.length) lines.push('', ...item.metrics.map((m) => `  ✓ ${m}`));
     if (item.bullets?.length) lines.push('', ...item.bullets.map((b) => `  • ${b}`));
     if (item.tags?.length) lines.push('', `stack: ${item.tags.join(', ')}`);
+    if (item.private) lines.push('repo: private, demo on request');
+    if (item.github?.updatedAt) lines.push(`last push: ${item.github.updatedAt}`);
     for (const link of item.links ?? []) lines.push(`${link.label.toLowerCase()}: ${link.url}`);
     print(lines.filter((l) => l != null).join('\n'));
   },
@@ -170,6 +189,73 @@ const COMMANDS = {
       return terms.every((t) => text.includes(t));
     });
     print(hits.length ? hits.map((i) => `${i.id}  ${i.title}`).join('\n') : `No matches for “${q}”.`, hits.length ? null : 'dim');
+  },
+  async featured() {
+    const items = await featuredItems();
+    print(items.map((i, n) => [
+      `${n + 1}. ${i.title}${i.private ? '  [private, demo on request]' : ''}  (${i.id})`,
+      `   ${i.problem}`,
+      ...(i.metrics ?? []).map((m) => `   ✓ ${m}`),
+    ].join('\n')).join('\n\n'));
+    print('Next: `cat <id>`, `metrics <id>`, or `code <id>`.', 'dim');
+  },
+  async metrics([id]) {
+    const item = await findItem(id);
+    if (!item.metrics?.length) throw new Error(`metrics: ${item.title} has no measured numbers listed. Try \`featured\`.`);
+    print(item.metrics.map((m) => `✓ ${m}`).join('\n'), 'ok');
+    print('Every number is copied from the project README.', 'dim');
+  },
+  async stack() {
+    const counts = new Map();
+    for (const item of await featuredItems()) {
+      for (const tag of item.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+    const sorted = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const shared = sorted.filter(([, n]) => n > 1);
+    const width = Math.max(...shared.map(([t]) => t.length)) + 2;
+    print(shared.map(([tag, n]) => `${tag.padEnd(width)}${'█'.repeat(n)} ${n} projects`).join('\n'));
+    print(`also: ${sorted.filter(([, n]) => n === 1).map(([t]) => t).join(', ')}`, 'dim');
+  },
+  async code([id, kind]) {
+    const item = await findItem(id);
+    const links = item.links ?? [];
+    const link = kind
+      ? links.find((l) => l.kind === kind.toLowerCase())
+      : links.find((l) => l.kind === 'code') ?? (!item.private && links[0]);
+    if (!link) {
+      throw new Error(item.private
+        ? `${item.title} is private. Run \`contact\` to ask for a demo.`
+        : `code: ${item.title} has no ${kind ? `${kind} ` : ''}link.`);
+    }
+    window.open(link.url, '_blank', 'noopener');
+    print(`Opening ${link.url}`, 'ok');
+  },
+  async links() {
+    const { owner } = await hooks.owner();
+    print([`email     ${owner.email}`, ...owner.links.map((l) => `${l.label.toLowerCase().padEnd(10)}${l.url}`), `resume    ${owner.resumeUrl}`].join('\n'));
+  },
+  async neofetch() {
+    const { owner } = await hooks.owner();
+    const items = await hooks.items();
+    const count = (type) => items.filter((i) => i.type === type).length;
+    const logo = ['██╗  ██╗', '██║ ██╔╝', '█████╔╝ ', '██╔═██╗ ', '██║  ██╗', '╚═╝  ╚═╝'];
+    const info = [
+      `${owner.name.toLowerCase().replace(' ', '')}@portfolio`,
+      '─'.repeat(20),
+      `role:     ${owner.headline}`,
+      ...(owner.facts ?? []).map((f, i) => `${i ? '          ' : 'facts:    '}${f}`),
+      `projects: ${count('project')} (${(await featuredItems()).length} featured)`,
+      `roles:    ${count('experience')} (work, research, clubs)`,
+      `contact:  ${owner.email}`,
+    ];
+    print(Array.from({ length: Math.max(logo.length, info.length) }, (_, i) => `${(logo[i] ?? '').padEnd(10)}${info[i] ?? ''}`).join('\n'));
+  },
+  intro() {
+    try { sessionStorage.removeItem('introPlayed'); } catch { /* storage blocked */ }
+    leaveAnd(() => { location.hash = '#/profiles'; });
+  },
+  history() {
+    print(history.map((l, i) => `${String(i + 1).padStart(4)}  ${l}`).join('\n'));
   },
   backtest() {
     leaveAnd(() => hooks.openLab());

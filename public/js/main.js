@@ -772,6 +772,7 @@ async function allItems() {
 }
 
 initTerminal({ items: allItems, owner: api.profiles, openDetail, openContact, openLab });
+$('.nav__terminal').addEventListener('click', openTerminal);
 
 initKonami(() => {
   playTadum();
