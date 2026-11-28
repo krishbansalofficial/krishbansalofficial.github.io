@@ -1,7 +1,7 @@
 {
   "owner": {
     "name": "Krish Bansal",
-    "headline": "Computer Science @ Virginia Tech",
+    "headline": "Full stack + AI engineer who ships tested, deployed products",
     "facts": [
       "B.S. Computer Science, Virginia Tech",
       "Graduating May 2027",
@@ -12,7 +12,7 @@
     "links": [
       {
         "label": "LinkedIn",
-        "url": "https://www.linkedin.com/in/krishbansalofficial/"
+        "url": "https://www.linkedin.com/in/krish-bansalofficial/"
       },
       {
         "label": "GitHub",
@@ -29,6 +29,18 @@
       "face": "smile",
       "hero": "about-krish",
       "rows": [
+        {
+          "title": "Featured Projects",
+          "section": "projects",
+          "variant": "featured",
+          "items": [
+            "fundforge",
+            "querycraft",
+            "keshav-platform",
+            "change-assurance",
+            "tollgate"
+          ]
+        },
         {
           "title": "Top 5 Highlights Today",
           "variant": "ranked",
@@ -157,6 +169,10 @@
           "title": "The Full Catalog",
           "section": "projects",
           "items": [
+            "fundforge",
+            "querycraft",
+            "keshav-platform",
+            "tollgate",
             "change-assurance",
             "job-search",
             "threadpool",
@@ -410,12 +426,7 @@
         "The most useful result here was a negative one. The evaluation harness rejected the fancier Prophet model on 6 of 8 product lines, because 24 months of history usually isn’t enough to beat a seasonal baseline.",
         "The RAG replies are constrained to retrieved catalog data on purpose: a made-up price in a customer email is worse than no draft at all."
       ],
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/krishbansalofficial/keshav-ai-platform"
-        }
-      ]
+      "private": true
     },
     {
       "id": "dataism",
@@ -651,10 +662,193 @@
       }
     },
     {
+      "id": "fundforge",
+      "type": "project",
+      "title": "FundForge",
+      "subtitle": "Hedge-fund simulation · Godot 4 + Python",
+      "period": "Oct 2026 – Present",
+      "year": 2026,
+      "match": 99,
+      "rating": "PROJECT",
+      "badge": "New",
+      "repo": "krishbansalofficial/fundforge",
+      "problem": "A hedge-fund sim where every dollar moves through a balanced journal and every game replays to the cent.",
+      "summary": "A desktop hedge-fund simulation: run a fictional $25m long/short fund through a borrow recall, a margin squeeze and redemptions while five rival funds trade in the same market. A deterministic Python engine with PostgreSQL as the authority makes every finished game replayable and verifiable.",
+      "metrics": [
+        "Full season simulated in ~17–18 ms (engine benchmark, 2 CPUs)",
+        "681 backend tests passing against real Postgres"
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Godot 4",
+        "Next.js"
+      ],
+      "genres": [
+        "Simulation",
+        "Finance",
+        "Backend"
+      ],
+      "art": {
+        "from": "#1f6f50",
+        "to": "#06180f",
+        "glyph": "FF"
+      },
+      "links": [
+        {
+          "kind": "code",
+          "label": "Code",
+          "url": "https://github.com/krishbansalofficial/fundforge"
+        },
+        {
+          "kind": "demo",
+          "label": "Demo",
+          "url": "https://github.com/krishbansalofficial/fundforge/blob/main/docs/images/s2-two-partners.gif"
+        }
+      ]
+    },
+    {
+      "id": "querycraft",
+      "type": "project",
+      "title": "Querycraft",
+      "subtitle": "Fine-tuned text-to-SQL agent",
+      "period": "Nov 2026",
+      "year": 2026,
+      "match": 99,
+      "rating": "PROJECT",
+      "badge": "New",
+      "repo": "krishbansalofficial/querycraft",
+      "problem": "Ask an analytics question in English and get back checked SQL, the rows, or an honest “not sure”.",
+      "summary": "A fine-tuned 1.5B text-to-SQL model with a trained table retriever, a run-and-repair loop and a calibrated abstain model, served behind an API, an MCP server and a dashboard on one laptop.",
+      "metrics": [
+        "BIRD dev execution accuracy 27.44 → 43.94 with LoRA fine-tuning (1.5B)",
+        "4-bit AWQ serves 2.2× faster: 360 ms p50 on a laptop GPU"
+      ],
+      "tags": [
+        "Python",
+        "QLoRA",
+        "Qwen2.5-Coder",
+        "vLLM",
+        "LightGBM",
+        "FastAPI",
+        "MCP"
+      ],
+      "genres": [
+        "Machine Learning",
+        "LLMs",
+        "Data"
+      ],
+      "art": {
+        "from": "#3b2fa0",
+        "to": "#0c0826",
+        "glyph": "QC"
+      },
+      "links": [
+        {
+          "kind": "code",
+          "label": "Code",
+          "url": "https://github.com/krishbansalofficial/querycraft"
+        }
+      ]
+    },
+    {
+      "id": "keshav-platform",
+      "type": "project",
+      "title": "Keshav AI Platform",
+      "subtitle": "Sales & demand intelligence for an SME manufacturer",
+      "period": "May 2026 – Present",
+      "year": 2026,
+      "match": 98,
+      "rating": "PROJECT",
+      "private": true,
+      "problem": "Sales ran out of an inbox and an Excel sheet, and about 4 in 10 inquiries never got a reply.",
+      "summary": "An ELT pipeline into Postgres, a RAG lead assistant that drafts catalog-grounded replies with a hard price check, and gated demand forecasting that only ships Prophet where it beats a seasonal baseline.",
+      "metrics": [
+        "97.7% hit@1 retrieval over 1,088 labelled inquiries",
+        "Prophet cut forecast error 74% on the growth line; the gate kept the baseline on 6 of 8"
+      ],
+      "tags": [
+        "Python",
+        "PostgreSQL",
+        "ChromaDB",
+        "Claude API",
+        "Prophet",
+        "MLflow",
+        "FastAPI",
+        "Streamlit"
+      ],
+      "genres": [
+        "Machine Learning",
+        "Data Engineering",
+        "LLMs"
+      ],
+      "art": {
+        "from": "#0f4c5c",
+        "to": "#07161c",
+        "glyph": "KE"
+      },
+      "links": [
+        {
+          "kind": "request",
+          "label": "Request a demo",
+          "url": "mailto:krishbansal45@vt.edu?subject=Keshav%20AI%20Platform%20demo"
+        }
+      ]
+    },
+    {
+      "id": "tollgate",
+      "type": "project",
+      "title": "Tollgate",
+      "subtitle": "OpenAI-compatible LLM gateway in Go",
+      "period": "Nov 2026",
+      "year": 2026,
+      "match": 99,
+      "rating": "PROJECT",
+      "badge": "Live",
+      "repo": "krishbansalofficial/tollgate",
+      "problem": "One OpenAI-compatible endpoint in front of four LLM providers, with rate limits, caching, fallback and a spend ledger.",
+      "summary": "Virtual keys, Redis token-bucket rate limits, exact-match caching, retries with circuit breakers and automatic fallback, an async spend ledger, and full OpenTelemetry tracing. Deployed on k3s with Argo CD.",
+      "metrics": [
+        "0.2 ms p50 gateway overhead at 4,000 rps on 2 CPUs",
+        "40/40 requests served via fallback when the primary returned 100% errors"
+      ],
+      "tags": [
+        "Go",
+        "Redis",
+        "PostgreSQL",
+        "k3s",
+        "Argo CD",
+        "OpenTelemetry"
+      ],
+      "genres": [
+        "Backend",
+        "LLMs",
+        "Infrastructure"
+      ],
+      "art": {
+        "from": "#b4570e",
+        "to": "#1e0d02",
+        "glyph": "TG"
+      },
+      "links": [
+        {
+          "kind": "live",
+          "label": "Live",
+          "url": "https://tollg.duckdns.org"
+        },
+        {
+          "kind": "code",
+          "label": "Code",
+          "url": "https://github.com/krishbansalofficial/tollgate"
+        }
+      ]
+    },
+    {
       "id": "change-assurance",
       "type": "project",
-      "title": "Change Assurance Runtime",
-      "subtitle": "for AI Coding Agents · VT Hacks 14",
+      "title": "Sentinel",
+      "subtitle": "Team hackathon project · VTHacks 14",
       "period": "Sep 2026",
       "year": 2026,
       "match": 99,
@@ -693,7 +887,8 @@
       ],
       "links": [
         {
-          "label": "GitHub",
+          "kind": "code",
+          "label": "Code",
           "url": "https://github.com/krishbansalofficial/Sentinel"
         }
       ],
@@ -702,6 +897,13 @@
         "The Hash Chain",
         "One Contract, Three Clients",
         "1,022 Tests Later"
+      ],
+      "repo": "krishbansalofficial/Sentinel",
+      "problem": "Lets an AI coding agent write to your repo, then proves what it actually changed.",
+      "contribution": "VTHacks 14 team project (3 people). I built the evidence layer: Git, environment and dependency trackers, the assurance engine that flags agent deviations, its API routes and CLI, and the desktop app’s screens.",
+      "metrics": [
+        "2,200+ tests",
+        "16/16 threat-model findings reviewed"
       ]
     },
     {
