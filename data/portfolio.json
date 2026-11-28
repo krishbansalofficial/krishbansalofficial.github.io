@@ -918,7 +918,6 @@
       ],
       "repo": "krishbansalofficial/Sentinel",
       "problem": "Lets an AI coding agent write to your repo, then proves what it actually changed.",
-      "contribution": "VTHacks 14 team project (3 people). I built the evidence layer: Git, environment and dependency trackers, the assurance engine that flags agent deviations, its API routes and CLI, and the desktop app’s screens.",
       "metrics": [
         "2,200+ tests",
         "16/16 threat-model findings reviewed"
