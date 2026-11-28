@@ -8,9 +8,10 @@ import { applyFacts, githubFacts } from '../scripts/sync-github.js';
 const catalog = JSON.parse(readFileSync(new URL('../data/portfolio.json', import.meta.url), 'utf8'));
 const items = new Map(catalog.items.map((i) => [i.id, i]));
 const LINK_KINDS = new Set(['live', 'code', 'demo', 'request']);
-const featured = catalog.profiles.flatMap((p) => p.rows)
-  .filter((r) => r.variant === 'featured')
-  .flatMap((r) => r.items.map((id) => items.get(id)));
+// Projects with a problem statement are the ones the terminal's `featured`
+// command lists and the detail modal shows metrics for.
+const featured = catalog.items.filter((i) => i.problem);
+const onRecruiterView = new Set(catalog.profiles.find((p) => p.id === 'recruiter').rows.flatMap((r) => r.items));
 
 describe('catalog schema', () => {
   it('has unique ids and the fields every card needs', () => {
@@ -33,10 +34,11 @@ describe('catalog schema', () => {
     assert.ok(urls.some((u) => u.startsWith('https://github.com/')), 'GitHub link missing');
   });
 
-  it('featured tiles have a problem, stack, and 1–2 metrics', () => {
-    assert.ok(featured.length > 0, 'no featured row');
+  it('featured projects have a problem, stack, and 1–2 metrics', () => {
+    assert.ok(featured.length > 0, 'no featured projects');
     for (const item of featured) {
       assert.equal(item.type, 'project', `${item.id}: featured items must be projects`);
+      assert.ok(onRecruiterView.has(item.id), `${item.id}: not shown on the recruiter view`);
       assert.ok(item.problem?.trim(), `${item.id}: missing problem`);
       assert.ok(item.tags?.length, `${item.id}: missing stack`);
       assert.ok(Array.isArray(item.metrics) && item.metrics.length >= 1 && item.metrics.length <= 2, `${item.id}: needs 1–2 metrics`);

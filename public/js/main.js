@@ -208,7 +208,7 @@ function renderRows(page) {
       // Only the first row of each section is the nav target.
       const anchor = row.section && !seenSections.has(row.section) ? row.section : null;
       if (anchor) seenSections.add(row.section);
-      return row.variant === 'featured' ? renderFeatured(row, anchor) : renderRow(row, anchor);
+      return renderRow(row, anchor);
     }),
   );
 }
@@ -242,39 +242,6 @@ function renderRow(row, anchor) {
   return h('section', { class: `row row--${row.variant}`, id: anchor, 'aria-label': row.title },
     h('h2', { class: 'row__title' }, row.title),
     h('div', { class: 'row__viewport' }, prev, track, next));
-}
-
-// The 20-second read: what it solves, the stack, real numbers, and only the
-// buttons that have somewhere real to go (the data file never holds a link
-// that doesn't exist, and private repos never get a Code button).
-// "Updated Nov 2026 · ★ 3", from the weekly GitHub sync. Zero stars are left out.
-function githubMeta({ updatedAt, stars }) {
-  const when = updatedAt && new Date(`${updatedAt}T00:00:00Z`)
-    .toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-  return [when && `Updated ${when}`, stars > 0 && `★ ${stars}`].filter(Boolean).join(' · ');
-}
-
-function renderFeatured(row, anchor) {
-  const tile = (item) => h('article', { class: 'feature', vars: artVars(item) },
-    h('header', { class: 'feature__head' },
-      h('h3', { class: 'feature__title' }, item.title),
-      item.private && h('span', { class: 'feature__private' }, 'Private · demo on request'),
-      item.github && h('span', { class: 'feature__updated' }, githubMeta(item.github))),
-    h('p', { class: 'feature__problem' }, item.problem),
-    item.contribution && h('p', { class: 'feature__contrib' }, h('b', {}, 'My part: '), item.contribution),
-    h('ul', { class: 'feature__metrics' }, ...(item.metrics ?? []).map((m) => h('li', {}, m))),
-    h('ul', { class: 'chips feature__chips', 'aria-label': 'Stack' }, ...(item.tags ?? []).slice(0, 5).map((t) => h('li', {}, t))),
-    h('div', { class: 'feature__actions' },
-      ...(item.links ?? []).map((link) => h('a', {
-        class: `btn btn--sm ${link.kind === 'live' ? 'btn--red' : 'btn--white'}`,
-        href: link.url,
-        ...(link.url.startsWith('http') && { target: '_blank', rel: 'noopener' }),
-      }, link.label)),
-      h('button', { class: 'btn btn--sm btn--grey', type: 'button', onClick: () => openDetail(item.id) }, 'Details')));
-
-  return h('section', { class: 'row row--featured', id: anchor, 'aria-label': row.title },
-    h('h2', { class: 'row__title' }, row.title),
-    h('div', { class: 'feature-grid' }, ...row.items.map(tile)));
 }
 
 function artVars(item) {
@@ -450,7 +417,11 @@ async function openDetail(id) {
   const isSkills = item.type === 'skills';
   const main = h('div', {},
     h('div', { class: 'detail__meta' }, ...metaLine(item), h('span', { class: 'rating' }, 'HD')),
+    item.problem && h('p', { class: 'detail__problem' }, item.problem),
     h('p', { class: 'detail__summary' }, item.summary),
+    item.contribution && h('p', { class: 'detail__summary' }, h('b', {}, 'My part: '), item.contribution),
+    item.private && h('p', { class: 'detail__private' }, 'Private repo · demo on request'),
+    item.metrics?.length > 0 && h('ul', { class: 'detail__bullets detail__metrics' }, ...item.metrics.map((m) => h('li', {}, m))),
     isSkills
       ? h('ul', { class: 'chips' }, ...item.tags.map((t) => h('li', {}, t)))
       : !item.episodeTitles && item.bullets?.length && h('ul', { class: 'detail__bullets' }, ...item.bullets.map((b) => h('li', {}, b))),
