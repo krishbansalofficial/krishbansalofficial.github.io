@@ -1,0 +1,37 @@
+name: Sync GitHub repo data
+
+# Weekly refresh of description, stars, topics and last-push dates in
+# data/portfolio.json. Opens (or updates) a PR instead of pushing to main.
+# Requires: Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests".
+on:
+  schedule:
+    - cron: '23 13 * * 1' # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm test
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/sync-github
+          delete-branch: true
+          commit-message: Sync repo data from GitHub
+          title: Sync repo data from GitHub
+          body: Weekly `npm run sync`. Only `github` blocks in `data/portfolio.json` change; hand-written copy and metrics are untouched.
+          add-paths: data/portfolio.json
