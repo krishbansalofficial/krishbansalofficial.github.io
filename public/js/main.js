@@ -17,6 +17,8 @@ const canHover = matchMedia('(hover: hover) and (min-width: 760px)');
 
 const state = { page: null, owner: null };
 
+const PICKER_HASH = '#/profiles';
+
 const TYPE_LABEL = { series: 'Series', project: 'Project', experience: 'Experience', education: 'Education', skills: 'Skills' };
 
 // ------------------------------------------------------------------ routing
@@ -30,8 +32,13 @@ async function route() {
   closePreview();
   const match = location.hash.match(/^#\/browse\/([\w-]+)/);
   if (match) return showBrowse(match[1]);
-  if (!sessionStorage.getItem('introPlayed')) await playIntro();
-  return showPicker();
+  // The intro and "Who's watching?" gate are opt-in; a bare visit lands on
+  // the recruiter view with zero clicks.
+  if (location.hash === PICKER_HASH) {
+    if (!sessionStorage.getItem('introPlayed')) await playIntro();
+    return showPicker();
+  }
+  return showBrowse('recruiter');
 }
 
 // ------------------------------------------------------------------ intro
@@ -139,7 +146,7 @@ function renderAccount(page) {
       h('button', { type: 'button', role: 'menuitem', onClick: () => { location.hash = `#/browse/${p.id}`; } },
         avatar(p), p.name)),
     h('hr'),
-    h('button', { type: 'button', role: 'menuitem', onClick: () => { location.hash = '#/'; } }, 'Switch Profiles'),
+    h('button', { type: 'button', role: 'menuitem', onClick: () => { location.hash = PICKER_HASH; } }, 'Switch Profiles'),
     h('a', { href: page.owner.resumeUrl, download: true, role: 'menuitem', dataset: { track: 'resume' } }, 'Download Resume'),
     h('button', { type: 'button', role: 'menuitem', onClick: openContact }, 'Contact Krish'),
   );
@@ -163,7 +170,7 @@ function renderHero({ hero: item, owner }) {
     h('div', { class: 'hero__content' },
       h('div', { class: 'hero__kicker' }, h('b', {}, 'K'), TYPE_LABEL[item.type] ?? item.type),
       h('h1', { class: 'hero__title' }, item.title),
-      h('p', { class: 'hero__subtitle' }, item.subtitle),
+      h('p', { class: 'hero__subtitle' }, isSeries && owner.headline ? owner.headline : item.subtitle),
       isSeries && heroFacts(owner),
       h('p', { class: 'hero__summary' }, item.summary),
       h('div', { class: 'hero__actions' }, ...actions),
@@ -196,7 +203,7 @@ function renderRows(page) {
       // Only the first row of each section is the nav target.
       const anchor = row.section && !seenSections.has(row.section) ? row.section : null;
       if (anchor) seenSections.add(row.section);
-      return renderRow(row, anchor);
+      return row.variant === 'featured' ? renderFeatured(row, anchor) : renderRow(row, anchor);
     }),
   );
 }
@@ -230,6 +237,31 @@ function renderRow(row, anchor) {
   return h('section', { class: `row row--${row.variant}`, id: anchor, 'aria-label': row.title },
     h('h2', { class: 'row__title' }, row.title),
     h('div', { class: 'row__viewport' }, prev, track, next));
+}
+
+// The 20-second read: what it solves, the stack, real numbers, and only the
+// buttons that have somewhere real to go (the data file never holds a link
+// that doesn't exist, and private repos never get a Code button).
+function renderFeatured(row, anchor) {
+  const tile = (item) => h('article', { class: 'feature', vars: artVars(item) },
+    h('header', { class: 'feature__head' },
+      h('h3', { class: 'feature__title' }, item.title),
+      item.private && h('span', { class: 'feature__private' }, 'Private · demo on request')),
+    h('p', { class: 'feature__problem' }, item.problem),
+    item.contribution && h('p', { class: 'feature__contrib' }, h('b', {}, 'My part: '), item.contribution),
+    h('ul', { class: 'feature__metrics' }, ...(item.metrics ?? []).map((m) => h('li', {}, m))),
+    h('ul', { class: 'chips feature__chips', 'aria-label': 'Stack' }, ...(item.tags ?? []).slice(0, 5).map((t) => h('li', {}, t))),
+    h('div', { class: 'feature__actions' },
+      ...(item.links ?? []).map((link) => h('a', {
+        class: `btn btn--sm ${link.kind === 'live' ? 'btn--red' : 'btn--white'}`,
+        href: link.url,
+        ...(link.url.startsWith('http') && { target: '_blank', rel: 'noopener' }),
+      }, link.label)),
+      h('button', { class: 'btn btn--sm btn--grey', type: 'button', onClick: () => openDetail(item.id) }, 'Details')));
+
+  return h('section', { class: 'row row--featured', id: anchor, 'aria-label': row.title },
+    h('h2', { class: 'row__title' }, row.title),
+    h('div', { class: 'feature-grid' }, ...row.items.map(tile)));
 }
 
 function artVars(item) {
@@ -699,7 +731,7 @@ function renderFooter(owner) {
     h('a', { href: `mailto:${owner.email}` }, 'Email'),
     h('a', { href: owner.resumeUrl, download: true, dataset: { track: 'resume' } }, 'Resume (PDF)'),
     h('button', { type: 'button', onClick: openContact }, 'Contact'),
-    h('button', { type: 'button', onClick: () => { location.hash = '#/'; } }, 'Switch Profile'),
+    h('button', { type: 'button', onClick: () => { location.hash = PICKER_HASH; } }, 'Switch Profile (with intro)'),
     h('button', { type: 'button', onClick: openTerminal, title: 'Or press ` anywhere' }, 'Terminal Mode'),
   );
 }
