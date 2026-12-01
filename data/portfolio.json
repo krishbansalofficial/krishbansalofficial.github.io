@@ -703,10 +703,21 @@
         }
       ],
       "github": {
-        "description": "",
+        "description": "FundForge Arena: a browser co-op hedge-fund crisis game. Next.js + FastAPI, server-authoritative WebSockets, deterministic hash-chained journal with replay verification as anti-cheat.",
         "stars": 0,
-        "topics": [],
-        "updatedAt": "2026-11-23"
+        "topics": [
+          "event-sourcing",
+          "fastapi",
+          "game",
+          "multiplayer",
+          "nextjs",
+          "playwright",
+          "postgresql",
+          "python",
+          "typescript",
+          "websockets"
+        ],
+        "updatedAt": "2026-11-29"
       }
     },
     {
@@ -914,7 +925,7 @@
         "description": "Give an AI agent real write access to your repository, and get back independently observed, tamper-evident, signed evidence of exactly what it did.",
         "stars": 0,
         "topics": [],
-        "updatedAt": "2026-10-07"
+        "updatedAt": "2026-11-28"
       }
     },
     {
