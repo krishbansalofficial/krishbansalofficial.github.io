@@ -34,7 +34,7 @@
           "section": "projects",
           "variant": "featured",
           "items": [
-            "cs4824",
+            "trust-aware",
             "quorum",
             "fundforge",
             "querycraft",
@@ -88,7 +88,7 @@
             "quorum",
             "pkgsentry",
             "liar-shortcuts",
-            "cs4824",
+            "trust-aware",
             "change-assurance",
             "job-search",
             "threadpool",
@@ -178,7 +178,7 @@
             "quorum",
             "pkgsentry",
             "liar-shortcuts",
-            "cs4824",
+            "trust-aware",
             "fundforge",
             "querycraft",
             "keshav-platform",
@@ -1727,19 +1727,18 @@
       ]
     },
     {
-      "id": "cs4824",
+      "id": "trust-aware",
       "title": "Trust-Aware Context Management for AI Agents",
-      "subtitle": "CS4824 · Choosing evidence for AI agents",
+      "subtitle": "Choosing evidence for AI agents",
       "year": 2026,
       "period": "Dec 2026",
       "repo": "krishbansalofficial/Trust-Aware-Context-Management-for-AI-Agents",
-      "summary": "Our CS4824 team compared ways to select evidence for AI agents with limited context space. We kept source labels and authority rules consistent so each method worked under the same constraints.",
+      "summary": "Our team compared ways to select evidence for AI agents with limited context space. We kept source labels and authority rules consistent so each method worked under the same constraints.",
       "bullets": [
         "Compared evidence selection methods under shared context budgets.",
         "Built a Python experiment workflow supporting local models via Ollama and hosted models via OpenAI."
       ],
       "tags": [
-        "CS4824",
         "Python",
         "AI agents",
         "Ollama",
