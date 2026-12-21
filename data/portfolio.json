@@ -304,7 +304,7 @@
       "rating": "TV-CS",
       "summary": "Virginia Tech computer science student building ML systems, data pipelines, and backend services. Recently shipped a RAG pipeline and forecasting evaluation harness at Keshav Enterprises, researched deep-learning models for high-frequency markets, and builds tools for supervising AI coding agents.",
       "bullets": [
-        "B.S. Computer Science, Virginia Tech (GPA 3.57 / 4.0, in-major 3.68)",
+        "B.S. Computer Science, Virginia Tech (GPA 3.57 / 4.0)",
         "Dean's List five semesters, twice with Distinction",
         "Undergraduate Research Assistant, Dataism Laboratory for Quantitative Finance",
         "Intern at Keshav Enterprises (ML + data engineering) and Uber (product)"
@@ -370,11 +370,10 @@
       "year": 2023,
       "match": 98,
       "rating": "B.S.",
-      "summary": "Bachelor of Science in Computer Science at Virginia Tech with a cumulative GPA of 3.57 and an in-major GPA of 3.68.",
+      "summary": "Bachelor of Science in Computer Science at Virginia Tech with a cumulative GPA of 3.57.",
       "bullets": [
         "Expected Graduation: May 2027",
         "Cumulative GPA: 3.57 / 4.0",
-        "In-Major GPA: 3.68 / 4.0",
         "Dean's List with Distinction: Spring 2025, Fall 2025",
         "Dean's List: Fall 2023, Fall 2024, Spring 2026"
       ],
