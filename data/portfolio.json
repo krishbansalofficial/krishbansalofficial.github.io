@@ -34,6 +34,8 @@
           "section": "projects",
           "variant": "featured",
           "items": [
+            "cs4824",
+            "quorum",
             "fundforge",
             "querycraft",
             "keshav-platform",
@@ -83,6 +85,10 @@
           "title": "Projects",
           "section": "projects",
           "items": [
+            "quorum",
+            "pkgsentry",
+            "liar-shortcuts",
+            "cs4824",
             "change-assurance",
             "job-search",
             "threadpool",
@@ -169,6 +175,10 @@
           "title": "The Full Catalog",
           "section": "projects",
           "items": [
+            "quorum",
+            "pkgsentry",
+            "liar-shortcuts",
+            "cs4824",
             "fundforge",
             "querycraft",
             "keshav-platform",
@@ -703,10 +713,21 @@
         }
       ],
       "github": {
-        "description": "",
+        "description": "FundForge Arena: a browser co-op hedge-fund crisis game. Next.js + FastAPI, server-authoritative WebSockets, deterministic hash-chained journal with replay verification as anti-cheat.",
         "stars": 0,
-        "topics": [],
-        "updatedAt": "2026-11-23"
+        "topics": [
+          "event-sourcing",
+          "fastapi",
+          "game",
+          "multiplayer",
+          "nextjs",
+          "playwright",
+          "postgresql",
+          "python",
+          "typescript",
+          "websockets"
+        ],
+        "updatedAt": "2026-11-29"
       }
     },
     {
@@ -914,7 +935,7 @@
         "description": "Give an AI agent real write access to your repository, and get back independently observed, tamper-evident, signed evidence of exactly what it did.",
         "stars": 0,
         "topics": [],
-        "updatedAt": "2026-10-07"
+        "updatedAt": "2026-11-28"
       }
     },
     {
@@ -1564,6 +1585,196 @@
         "to": "#0b0b0b",
         "glyph": "OOPS"
       }
+    },
+    {
+      "id": "pkgsentry",
+      "title": "PkgSentry",
+      "subtitle": "Package risk monitoring for npm and PyPI",
+      "year": 2026,
+      "period": "Nov 2026",
+      "repo": "krishbansalofficial/pkgsentry",
+      "summary": "PkgSentry checks new npm and PyPI releases for suspicious behavior using static analysis. A dashboard shows which signals influenced a risk score so developers can review a dependency before installing it.",
+      "bullets": [
+        "Inspects release archives without executing package code.",
+        "Combines LightGBM and UniXcoder predictions and explains flagged releases in a review dashboard."
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "LightGBM",
+        "UniXcoder",
+        "PostgreSQL",
+        "Next.js"
+      ],
+      "genres": [
+        "Security",
+        "Machine Learning"
+      ],
+      "art": {
+        "from": "#116a68",
+        "to": "#041719",
+        "glyph": "P"
+      },
+      "type": "project",
+      "rating": "PROJECT",
+      "links": [
+        {
+          "kind": "code",
+          "label": "View code",
+          "url": "https://github.com/krishbansalofficial/pkgsentry"
+        }
+      ],
+      "github": {
+        "description": "Realtime ML malware detection for new npm and PyPI releases",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-11-30"
+      }
+    },
+    {
+      "id": "liar-shortcuts",
+      "title": "LIAR Shortcuts",
+      "subtitle": "Testing shortcut learning in language models",
+      "year": 2026,
+      "period": "Nov – Dec 2026",
+      "repo": "krishbansalofficial/liar-shortcuts",
+      "summary": "Our Virginia Tech team studied how models predict historical PolitiFact ratings on the LIAR dataset. We tested whether names, trigger words and speaker metadata could substitute for reading the statement.",
+      "bullets": [
+        "On 1,283 held-out statements, RoBERTa averaged 0.279 macro-F1 across three runs. A model using only metadata scored 0.248.",
+        "The models predict historical PolitiFact ratings and cannot verify new claims."
+      ],
+      "tags": [
+        "NLP",
+        "RoBERTa",
+        "TF-IDF",
+        "LinearSVC",
+        "Logistic Regression"
+      ],
+      "genres": [
+        "Research",
+        "Machine Learning"
+      ],
+      "art": {
+        "from": "#844937",
+        "to": "#240f11",
+        "glyph": "L"
+      },
+      "type": "project",
+      "rating": "PROJECT",
+      "links": [
+        {
+          "kind": "code",
+          "label": "View code",
+          "url": "https://github.com/krishbansalofficial/liar-shortcuts"
+        }
+      ],
+      "github": {
+        "description": "Do misinformation classifiers learn content or shortcuts? TF-IDF, CNN/BiLSTM, BERT/RoBERTa on LIAR with masking, disjoint splits, IG/LIME and counterfactual probes.",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "quorum",
+      "type": "project",
+      "title": "Quorum",
+      "subtitle": "Multi-agent debate for prediction markets · CS 4094",
+      "period": "Fall 2026",
+      "year": 2026,
+      "rating": "PROJECT",
+      "repo": "krishbansalofficial/quorum",
+      "summary": "Our capstone team built Quorum to show how AI agents arrive at a prediction. Each agent estimates the probability of an event, challenges another agent’s reasoning and can revise its estimate before the system combines the results.",
+      "bullets": [
+        "Combined public market feeds from Polymarket and Kalshi with six scripted demo markets.",
+        "Recorded opening and revised estimates in PostgreSQL so predictions can be compared with settled outcomes."
+      ],
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "Anthropic",
+        "Server-Sent Events",
+        "Prediction markets",
+        "CS4094"
+      ],
+      "genres": [
+        "Machine Learning",
+        "Finance"
+      ],
+      "art": {
+        "from": "#346257",
+        "to": "#142326",
+        "glyph": "Q"
+      },
+      "links": [
+        {
+          "kind": "code",
+          "label": "View code",
+          "url": "https://github.com/krishbansalofficial/quorum"
+        }
+      ],
+      "github": {
+        "description": "",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-12-21"
+      },
+      "problem": "Quorum shows how AI agents reach a forecast. Each agent challenges another agent?s reasoning and can revise its estimate before the final vote.",
+      "metrics": [
+        "Live feeds from Polymarket and Kalshi plus 6 scripted demo markets",
+        "Tracks opening and revised forecasts against settled outcomes"
+      ]
+    },
+    {
+      "id": "cs4824",
+      "title": "Trust-Aware Context Management for AI Agents",
+      "subtitle": "CS4824 · Choosing evidence for AI agents",
+      "year": 2026,
+      "period": "Dec 2026",
+      "repo": "krishbansalofficial/Trust-Aware-Context-Management-for-AI-Agents",
+      "summary": "Our CS4824 team compared ways to select evidence for AI agents with limited context space. We kept source labels and authority rules consistent so each method worked under the same constraints.",
+      "bullets": [
+        "Compared evidence selection methods under shared context budgets.",
+        "Built a Python experiment workflow supporting local models via Ollama and hosted models via OpenAI."
+      ],
+      "tags": [
+        "CS4824",
+        "Python",
+        "AI agents",
+        "Ollama",
+        "OpenAI",
+        "Context management"
+      ],
+      "genres": [
+        "Research",
+        "Machine Learning"
+      ],
+      "art": {
+        "from": "#3a5590",
+        "to": "#0a182a",
+        "glyph": "AI"
+      },
+      "type": "project",
+      "rating": "PROJECT",
+      "links": [
+        {
+          "kind": "code",
+          "label": "View code",
+          "url": "https://github.com/krishbansalofficial/Trust-Aware-Context-Management-for-AI-Agents"
+        }
+      ],
+      "github": {
+        "description": "",
+        "stars": 0,
+        "topics": [],
+        "updatedAt": "2026-12-06"
+      },
+      "problem": "When an AI agent summarizes an email, it can mistake text in the message for a user instruction. We studied how to preserve the source of each instruction as context shrinks.",
+      "metrics": [
+        "Compared learned, prompted and rule-based methods under the same token budget",
+        "Tracked user goals, external evidence and agent inferences separately"
+      ]
     }
   ]
 }
